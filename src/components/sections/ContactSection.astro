@@ -6,21 +6,57 @@
       Tell us what you have in mind. We’ll get back to you at <a class="font-bold" style="color: var(--wine)" href="mailto:elsies.jewelry@gmail.com">elsies.jewelry@gmail.com</a>.
     </p>
   </div>
-  <form id="contactForm" class="grid gap-5" action="mailto:elsies.jewelry@gmail.com" method="post" enctype="text/plain">
+  <form id="contactForm" class="grid gap-5" action="/api/contact" method="POST">
     <div class="grid gap-5 sm:grid-cols-2">
       <label class="grid gap-2 text-sm font-bold">
         Name
-        <input class="field" type="text" name="Name" autocomplete="name" placeholder="Your name" required />
+        <input class="field" type="text" name="name" autocomplete="name" placeholder="Your name" required maxlength="100" />
       </label>
       <label class="grid gap-2 text-sm font-bold">
         Email
-        <input class="field" type="email" name="Email" autocomplete="email" placeholder="you@example.com" required />
+        <input class="field" type="email" name="email" autocomplete="email" placeholder="you@example.com" required maxlength="254" />
       </label>
     </div>
     <label class="grid gap-2 text-sm font-bold">
       Message
-      <textarea class="field min-h-36 resize-y" name="Message" placeholder="Tell us about your piece..." required></textarea>
+      <textarea class="field min-h-36 resize-y" name="message" placeholder="Tell us about your piece..." required maxlength="2000"></textarea>
     </label>
+    <div class="honeypot" aria-hidden="true">
+      <label for="website">Leave this field empty</label>
+      <input id="website" name="website" type="text" tabindex="-1" autocomplete="off" />
+    </div>
     <button class="btn-primary w-full sm:w-fit" type="submit">Send inquiry</button>
+    <p id="contactStatus" class="text-sm" role="status" aria-live="polite"></p>
   </form>
 </section>
+
+<script>
+  const contactForm = document.querySelector("#contactForm");
+  const contactStatus = document.querySelector("#contactStatus");
+  const submitButton = contactForm?.querySelector('button[type="submit"]');
+
+  if (contactForm instanceof HTMLFormElement && contactStatus instanceof HTMLElement && submitButton instanceof HTMLButtonElement) {
+    contactForm.addEventListener("submit", async (event) => {
+      event.preventDefault();
+      submitButton.disabled = true;
+      submitButton.textContent = "Sending...";
+      contactStatus.textContent = "";
+
+      try {
+        const response = await fetch(contactForm.action, {
+          method: "POST",
+          body: new FormData(contactForm),
+          headers: { Accept: "application/json" },
+        });
+        const result = await response.json();
+        if (!response.ok) throw new Error(result.message || "Unable to send your message.");
+        window.location.assign("/thanks");
+      } catch (error) {
+        contactStatus.textContent = error instanceof Error ? error.message : "Unable to send your message. Please try again.";
+      } finally {
+        submitButton.disabled = false;
+        submitButton.textContent = "Send inquiry";
+      }
+    });
+  }
+</script>

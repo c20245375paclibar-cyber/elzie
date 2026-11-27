@@ -67,6 +67,15 @@
     border-color: var(--gold);
     box-shadow: 0 0 0 4px rgba(214, 168, 75, 0.12);
   }
+
+  .honeypot {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
 }
 
 html {
