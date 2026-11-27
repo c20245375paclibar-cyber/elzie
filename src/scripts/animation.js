@@ -73,6 +73,7 @@ flipButton?.addEventListener("click", () => {
 });
 
 const toggleButton = document.querySelector("#toggleDark");
+const themeIcon = document.querySelector("#themeIcon");
 const root = document.documentElement;
 
 toggleButton?.addEventListener("click", () => {
@@ -82,7 +83,7 @@ toggleButton?.addEventListener("click", () => {
     "aria-label",
     `Switch to ${isDark ? "light" : "dark"} theme`,
   );
-  toggleButton.textContent = `Switch to ${isDark ? "light" : "dark"}`;
+  if (themeIcon) themeIcon.textContent = isDark ? "☀" : "☾";
 
   gsap.to(toggleButton, {
     rotation: "+=360",

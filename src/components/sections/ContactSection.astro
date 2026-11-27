@@ -1,16 +1,26 @@
-<section id="contact" class="clay-card space-y-4 p-8 text-center sm:p-12">
-  <div class="inline-block">
-    <span class="accent-badge">Contact</span>
+<section id="contact" class="section-shell grid gap-10 p-8 sm:p-12 lg:grid-cols-[.75fr_1.25fr] lg:p-16">
+  <div>
+    <p class="section-kicker mb-5">Contact</p>
+    <h2 class="font-serif text-4xl leading-tight font-black sm:text-5xl">Let’s create something meaningful.</h2>
+    <p class="mt-5 max-w-sm text-sm leading-7" style="color: var(--muted)">
+      Tell us what you have in mind. We’ll get back to you at <a class="font-bold" style="color: var(--wine)" href="mailto:elsies.jewelry@gmail.com">elsies.jewelry@gmail.com</a>.
+    </p>
   </div>
-  <h2 class="text-2xl font-serif font-black tracking-tight text-slate-900 dark:text-yellow-400 sm:text-3xl">
-    Get in Touch
-  </h2>
-  <p class="mx-auto max-w-md text-sm sm:text-base">
-    <a
-      href="mailto:elsies.jewelry@gmail.com"
-      class="font-bold text-red-600 hover:underline dark:text-yellow-400"
-    >
-      elsies.jewelry@gmail.com
-    </a>
-  </p>
+  <form id="contactForm" class="grid gap-5" action="mailto:elsies.jewelry@gmail.com" method="post" enctype="text/plain">
+    <div class="grid gap-5 sm:grid-cols-2">
+      <label class="grid gap-2 text-sm font-bold">
+        Name
+        <input class="field" type="text" name="Name" autocomplete="name" placeholder="Your name" required />
+      </label>
+      <label class="grid gap-2 text-sm font-bold">
+        Email
+        <input class="field" type="email" name="Email" autocomplete="email" placeholder="you@example.com" required />
+      </label>
+    </div>
+    <label class="grid gap-2 text-sm font-bold">
+      Message
+      <textarea class="field min-h-36 resize-y" name="Message" placeholder="Tell us about your piece..." required></textarea>
+    </label>
+    <button class="btn-primary w-full sm:w-fit" type="submit">Send inquiry</button>
+  </form>
 </section>

@@ -5,7 +5,7 @@ import "../styles/global.css";
 const { title = "Elsie L. Paclibar | Web Developer" } = Astro.props;
 ---
 
-<html lang="en" class="dark">
+<html lang="en">
 	<head>
 		<meta charset="utf-8" />
 		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
@@ -14,9 +14,9 @@ const { title = "Elsie L. Paclibar | Web Developer" } = Astro.props;
 		<meta name="generator" content={Astro.generator} />
 		<title>{title}</title>
 	</head>
-	<body class="flex min-h-screen flex-col bg-red-50 text-slate-900 antialiased transition-colors duration-300 dark:bg-slate-950 dark:text-slate-100">
-		<div class="fixed left-0 top-0 z-[60] h-1 w-full bg-orange-100 dark:bg-slate-700">
-			<div id="progressBar" class="h-full w-full origin-left scale-x-0 bg-orange-500"></div>
+	<body class="flex min-h-screen flex-col antialiased">
+		<div class="fixed left-0 top-0 z-[60] h-1 w-full" style="background: rgba(214,168,75,.18)">
+			<div id="progressBar" class="h-full w-full origin-left scale-x-0" style="background: var(--gold)"></div>
 		</div>
 		<Header />
 		<main class="mx-auto w-full max-w-6xl flex-grow space-y-6 px-4 py-8 sm:px-6 lg:px-8">
@@ -25,9 +25,9 @@ const { title = "Elsie L. Paclibar | Web Developer" } = Astro.props;
 		<Footer />
 		<script type="module">import "../scripts/animation.js";</script>
 		<script>
-            import { FallingLeaves } from "falling-leaves";
+			import { FallingLeaves } from "falling-leaves";
 
-            new FallingLeaves({ shapes: ["maple", "oak", "ginkgo", "birch", "oval"] });
-        </script>
+			new FallingLeaves({ shapes: ["maple", "oak", "ginkgo", "birch", "oval"] });
+		</script>
 	</body>
 </html>

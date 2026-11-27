@@ -1,17 +1,31 @@
-<section id="hero" class="clay-card p-8 text-center space-y-5 sm:p-12">
-  <div class="inline-block">
-    <span id="heroBadge" class="accent-badge cursor-pointer">Handcrafted Elegance</span>
+<section id="hero" class="section-shell grid min-h-[520px] items-center px-6 py-12 sm:px-12 lg:grid-cols-[1.15fr_.85fr] lg:px-16">
+  <div class="relative z-10 max-w-2xl">
+    <p class="section-kicker mb-5">Handcrafted in every detail</p>
+    <h1 class="max-w-xl font-serif text-5xl leading-[0.98] font-black tracking-tight sm:text-6xl lg:text-7xl" style="color: var(--ink)">
+      Jewelry made to <em style="color: var(--wine)">tell your story.</em>
+    </h1>
+    <p class="mt-7 max-w-xl text-base leading-7 sm:text-lg" style="color: var(--muted)">
+      Timeless, one-of-a-kind pieces shaped by hand and made with care for the moments you will remember.
+    </p>
+    <div class="mt-9 flex flex-wrap gap-3">
+      <a href="#services" class="btn-primary">Explore services</a>
+      <a href="#contact" class="btn-secondary">Start a custom piece</a>
+    </div>
   </div>
-  <h1 class="text-3xl font-serif font-black text-slate-900 dark:text-yellow-400 drop-shadow-xs sm:text-5xl">
-    Elsie Paclibar
-  </h1>
-  <p class="mx-auto max-w-md text-sm font-medium leading-relaxed text-slate-700 dark:text-slate-300 sm:text-base">
-    Welcome, my dearest customers. Explore our highly unique,
-    one-of-a-kind handcrafted jewelry collections built with
-    speed, polish, and passion.
-  </p>
-  <div class="flex flex-wrap justify-center gap-4 pt-3">
-    <a href="#services" class="btn-primary">Our Services</a>
-    <a href="#contact" class="btn-secondary">Inquire Now</a>
-  </div>
+  <figure class="mx-auto mt-10 flex h-[390px] w-full max-w-[390px] flex-col items-center justify-center gap-3 text-center lg:mt-0 lg:h-[420px]">
+    <div class="h-[72%] w-[66%] overflow-hidden rounded-[48%_48%_1.5rem_1.5rem] shadow-xl">
+      <img
+        src="/elsie-portrait.png"
+        alt="Portrait of Elsie"
+        class="h-full w-full object-cover object-[center_30%]"
+        fetchpriority="high"
+      />
+    </div>
+    <figcaption class="max-w-xs">
+      <h2 class="font-serif text-2xl font-black" style="color: var(--wine)">Elsie</h2>
+      <p class="mt-1 text-sm leading-5" style="color: var(--muted)">
+        I create one-of-a-kind handcrafted jewelry with care, creativity, and a personal touch.
+      </p>
+    </figcaption>
+  </figure>
 </section>
